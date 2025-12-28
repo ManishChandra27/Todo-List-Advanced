@@ -7,7 +7,7 @@ inpTask.addEventListener("keyup",(e)=>{
     if(e.key=="Enter" && inpTask.value.length > 0){
         if(inpTask.value.trim() === "") return;
        
-        let li=`<li>
+        let li=`<li id="today">
         <input type="checkbox">
         <span class="todo-task">${inpTask.value.trim()}</span>
         <i class="uil uil-trash" ></i>
@@ -75,4 +75,16 @@ clearBtn.addEventListener("click",()=>{
     count=0;
     changeCount();
     inpTask.value="";
+})
+
+
+const category=document.querySelector(".list");
+category.addEventListener("click",(e)=>{
+    if (!e.target.matches("li")) return;
+
+    document.querySelectorAll(".list li").forEach(li => {
+        li.classList.remove("active");
+    });
+    e.target.classList.add("active")
+    
 })
