@@ -5,24 +5,24 @@
 
 :root{
     /* universal */
-    --dark:#0A0A0A;
-    --light:rgb(223, 236, 255);
+    --dark:#1e293b;
+    --light:rgb(241, 245, 249);
     /* Text Colors */
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
-    --text-muted: #64748B;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
     /* States */
     --success: #10B981;
     --warning: #F59E0B;
-    --error: #ff0000;
+    --error: #ef4444;
     /* Backgrounds */
-    --bg-primary: #0A0F1F;
-    --bg-secondary: #111827;
-    --bg-tertiary: #1E293B;
-    --bg-card: #131a2a;
-    --bg-hover: #1b2436;
+    --bg-primary: #f8fafc;
+    --bg-secondary: #e2e8f0;
+    --bg-tertiary: #cbd5e1;
+    --bg-card: #f1f5f9;
+    --bg-hover: #e2e8f0;
     --white:#fff;
-    --brand:#0044ff;
+    --brand:#2563eb;
 }
 *{
     margin: 0;
@@ -32,8 +32,11 @@
 
  body{
     font-family:"GFS Didot", system-ui, sans-serif;
-    background-color: var(--light);
+    /* background-color: var(--light); */
+    background-image: url(img.png);
+    background-size:cover; 
     height:100vh;
+
 }
 
 h1{
@@ -51,14 +54,14 @@ h1{
     background-color:var(--white);
     border-radius:10px;
     /* overflow:hidden; */
-    box-shadow: 0px 0px 20px var(--dark);
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.2);
 }
 
 /* left */
 .category{
     position: relative;
     width:20%;
-    background-color:var(--white);
+    background-color:var(--bg-card);
     border-radius:10px 0px 0px 10px;
     border-right: 2px solid var(--bg-tertiary);
     padding: 5px;
@@ -69,7 +72,7 @@ h1{
     margin-bottom: 30px;
     /* margin-top: 10px; */
     background-color: var(--dark);
-    color: var(--text-primary);
+    color: var(--white);
     border-radius: 8px;
     padding: 10px 5px;
     
@@ -94,6 +97,7 @@ h1{
 .list li{
     margin: 10px 5px;
     transition: all 0.1s ease-in;
+    color: var(--text-secondary);
     
 }
 .list li:hover{
@@ -136,11 +140,12 @@ h1{
     
 }
 .input-bar input:focus{
-    box-shadow: 0px 0px 4px var(--dark);
+    box-shadow: 0px 0px 4px var(--brand);
 }
 .input-bar input::placeholder{
     /* padding-left: 15px; */
     font-family:"GFS Didot", system-ui, sans-serif;
+    color: var(--text-muted);
     
 }
 
@@ -148,15 +153,15 @@ h1{
     padding: 10px 25px;
     border-radius: 8px;
     outline: none;
-    background-color: var(--bg-secondary);
-    color: var(--text-primary);
+    background-color: var(--brand);
+    color: var(--white);
     border: none;
     cursor: pointer;
     transition: all 0.1s ease-in;
     
 }
 .input-bar .inp-btn:hover{
-    background-color: var(--dark);
+    background-color: #1d4ed8;
     transform: scale(1.02);
 
 }
@@ -179,6 +184,7 @@ h1{
     padding: 10px 5px;
     margin-top: auto;
     position: static;
+    color: var(--text-secondary);
 }
 
 .tasks-bar .btn-clear{
@@ -197,7 +203,8 @@ h1{
     
 }
 .tasks-bar .btn-clear:hover{
-    background-color: var(--dark);
+    background-color: var(--error);
+    color: var(--white);
     transform: scale(1.02);
    
 }
@@ -222,7 +229,7 @@ h1{
 
 .tasks-bar li{
     padding: 15px;
-    background-color: rgba(0, 0, 0, 0.039);
+    background-color: var(--bg-card);
     margin: 5px;
     border-radius: 5px;
     /* font-weight: 500; */
@@ -230,13 +237,13 @@ h1{
     align-items: center;
     justify-content: space-between;
     cursor: pointer;
+    color: var(--text-primary);
 }
 .task-list input{
-    accent-color:var(--dark);
-    /* margin: 2px; */
-    opacity: 0.4;
+     accent-color: var(--brand);
+    opacity: 0.7;
     cursor: pointer;
-    pointer-events: none;
+    /* pointer-events: none; */
 
    
     
@@ -255,6 +262,7 @@ h1{
     transition: all 0.1s ease-in;
     font-size: large;
     cursor: pointer;
+    color: var(--text-muted);
     
 }
 .task-list .uil-trash:hover{
@@ -265,14 +273,14 @@ h1{
 
 .tasks{
   scrollbar-width: thin;
-  scrollbar-color: var(--dark) var(--text-primary);
+  scrollbar-color: var(--brand) var(--bg-tertiary);
 }
 .category .list{
   scrollbar-width: thin;
-  scrollbar-color: var(--dark) var(--text-primary);
+  scrollbar-color: var(--brand) var(--bg-tertiary);
 }
 
-.checked{
+.checked .todo-task {
     text-decoration: line-through;
-    
+    opacity: 0.6;
 }

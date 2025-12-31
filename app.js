@@ -1,90 +1,117 @@
-const inpTask=document.querySelector(".input-bar input");
-const inpBtn=document.querySelector(".input-bar button");
-const taskList=document.querySelector(".task-list");
+const inpTask = document.querySelector(".input-bar input");
+const taskList = document.querySelector(".task-list");
+const clearBtn = document.querySelector(".btn-clear");
+const saveBtn = document.querySelector(".inp-btn");
+const categoryList = document.querySelector(".list");
 
-let count =0;
-inpTask.addEventListener("keyup",(e)=>{
-    if(e.key=="Enter" && inpTask.value.length > 0){
-        if(inpTask.value.trim() === "") return;
-       
-        let li=`<li id="today">
-        <input type="checkbox">
-        <span class="todo-task">${inpTask.value.trim()}</span>
-        <i class="uil uil-trash" ></i>
-        </li>`
-        taskList.insertAdjacentHTML("beforeend",li);
-        inpTask.value="";
-        count++;
-        changeCount()
-        console.log("element added")
-    }
-})
+let todos = [];
+let currentCategory = "today";
 
-inpBtn.addEventListener("click",()=>{
-    if(inpTask.value.trim() === "") return;
-    let li=`<li>
-    <input type="checkbox">
-    <span class="todo-task">${inpTask.value}</span>
-    <i class="uil uil-trash"></i>
-    </li>`
-    taskList.insertAdjacentHTML("beforeend",li);
-    inpTask.value="";
-    count++;
-    changeCount();
-    console.log("element added")
-})
+// ================= ADD TODO =================
+function addTodo() {
+    const text = inpTask.value.trim();
+    if (text === "") return;
 
-changeCount=()=>{
-    const pending=document.querySelector(".pending span");
-    pending.innerText=count;
-    
+    todos.push({
+        id: Date.now(),
+        text: text,
+        completed: false,
+        category: currentCategory
+    });
+
+    inpTask.value = "";
+    renderTodos();
 }
 
-changeCount();
-
-
-taskList.addEventListener("click", (e) => {
-    if (e.target.classList.contains("uil-trash")) {
-        e.target.parentElement.remove();
-        count--;
-        changeCount();
-        console.log("element removed")
-        return;
-    }
-    if(e.target.closest("li")){
-         const li = e.target.closest("li");
-        const checkbox = li.querySelector("input");
-        if(!checkbox.checked){
-            count--;
-
-        }else{
-            count++;
-        }
-        checkbox.checked = !checkbox.checked;
-        li.classList.toggle("checked", checkbox.checked);
-        
-        changeCount();
-        
-    }
+// Enter key support
+inpTask.addEventListener("keyup", (e) => {
+    if (e.key === "Enter") addTodo();
 });
 
+// Save button
+saveBtn.addEventListener("click", addTodo);
 
-const clearBtn=document.querySelector(".btn-clear");
-clearBtn.addEventListener("click",()=>{
-    taskList.innerHTML="";
-    count=0;
-    changeCount();
-    inpTask.value="";
-})
+// ================= RENDER TODOS =================
+function renderTodos() {
+    taskList.innerHTML = "";
 
+    const filtered = todos.filter(t => t.category === currentCategory);
 
-const category=document.querySelector(".list");
-category.addEventListener("click",(e)=>{
+    filtered.forEach(todo => {
+        const li = document.createElement("li");
+        li.dataset.id = todo.id;
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = todo.completed;
+
+        const span = document.createElement("span");
+        span.className = "todo-task";
+        span.innerText = todo.text;
+
+        const del = document.createElement("i");
+        del.className = "uil uil-trash";
+
+        if (todo.completed) li.classList.add("checked");
+
+        li.append(checkbox, span, del);
+        taskList.appendChild(li);
+    });
+
+    updateCount();
+}
+
+// ================= TASK ACTIONS =================
+taskList.addEventListener("click", (e) => {
+    const li = e.target.closest("li");
+    if (!li) return;
+
+    const id = Number(li.dataset.id);
+    const todo = todos.find(t => t.id === id);
+
+    if (e.target.classList.contains("uil-trash")) {
+        todos = todos.filter(t => t.id !== id);
+        renderTodos();
+        return;
+    }else{
+        let checkbox=li.querySelector("input");
+        todo.completed =!todo.completed;
+        console.log(checkbox)
+        renderTodos();
+        
+        
+    }
+    
+    
+});
+
+// ================= CATEGORY CHANGE =================
+categoryList.addEventListener("click", (e) => {
     if (!e.target.matches("li")) return;
 
-    document.querySelectorAll(".list li").forEach(li => {
-        li.classList.remove("active");
-    });
-    e.target.classList.add("active")
-    
-})
+    document.querySelectorAll(".list li").forEach(li =>
+        li.classList.remove("active")
+    );
+
+    e.target.classList.add("active");
+    currentCategory = e.target.dataset.category;
+
+    renderTodos(); 
+});
+
+// ================= CLEAR ALL =================
+clearBtn.addEventListener("click", () => {
+    if (!confirm("Delete all tasks in this category?")) return;
+
+    todos = todos.filter(t => t.category !== currentCategory);
+    renderTodos();
+});
+
+// ================= UPDATE COUNT =================
+function updateCount() {
+    const count = todos.filter(
+        t => t.category === currentCategory && !t.completed
+    ).length;
+
+    document.querySelector(".pending span").innerText = count;
+}
