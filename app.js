@@ -4,13 +4,14 @@ const clearBtn = document.querySelector(".btn-clear");
 const saveBtn = document.querySelector(".inp-btn");
 const categoryList = document.querySelector(".list");
 
-// let todos = [];
+
 let todos = JSON.parse(localStorage.getItem("tasks")) || [];
 let currentCategory = "today";
+renderTodos();
+
+saveTodo=()=>{
 localStorage.setItem("tasks", JSON.stringify(todos));
-
-
-
+}
 // ================= ADD TODO =================
 function addTodo() {
     const text = inpTask.value.trim();
@@ -24,7 +25,10 @@ function addTodo() {
     });
 
     inpTask.value = "";
+    
     renderTodos();
+    saveTodo();
+
 }
 
 // Enter key support
@@ -78,12 +82,14 @@ taskList.addEventListener("click", (e) => {
     if (e.target.classList.contains("uil-trash")) {
         todos = todos.filter(t => t.id !== id);
         renderTodos();
+        saveTodo();
         return;
     }else{
            
             const todo=todos.find(t=>t.id===id);
             todo.isCompleted=!todo.isCompleted;
             renderTodos();
+            saveTodo();
         }
 });
 
@@ -108,6 +114,7 @@ clearBtn.addEventListener("click", () => {
 
     todos = todos.filter(t => t.category !== currentCategory);
     renderTodos();
+    saveTodo();
 });
 
 // ================= UPDATE COUNT =================
