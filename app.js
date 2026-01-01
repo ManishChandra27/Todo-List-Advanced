@@ -4,8 +4,12 @@ const clearBtn = document.querySelector(".btn-clear");
 const saveBtn = document.querySelector(".inp-btn");
 const categoryList = document.querySelector(".list");
 
-let todos = [];
+// let todos = [];
+let todos = JSON.parse(localStorage.getItem("tasks")) || [];
 let currentCategory = "today";
+localStorage.setItem("tasks", JSON.stringify(todos));
+
+
 
 // ================= ADD TODO =================
 function addTodo() {
@@ -15,7 +19,7 @@ function addTodo() {
     todos.push({
         id: Date.now(),
         text: text,
-        completed: false,
+        isCompleted: false,
         category: currentCategory
     });
 
@@ -28,7 +32,7 @@ inpTask.addEventListener("keyup", (e) => {
     if (e.key === "Enter") addTodo();
 });
 
-// Save button
+// Button click
 saveBtn.addEventListener("click", addTodo);
 
 // ================= RENDER TODOS =================
@@ -43,7 +47,7 @@ function renderTodos() {
 
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
-        checkbox.checked = todo.completed;
+        checkbox.checked = todo.isCompleted;
 
         const span = document.createElement("span");
         span.className = "todo-task";
@@ -52,7 +56,9 @@ function renderTodos() {
         const del = document.createElement("i");
         del.className = "uil uil-trash";
 
-        if (todo.completed) li.classList.add("checked");
+        if (todo.isCompleted) {
+            li.classList.add("checked");
+        }
 
         li.append(checkbox, span, del);
         taskList.appendChild(li);
@@ -67,36 +73,33 @@ taskList.addEventListener("click", (e) => {
     if (!li) return;
 
     const id = Number(li.dataset.id);
-    const todo = todos.find(t => t.id === id);
 
+    // Delete
     if (e.target.classList.contains("uil-trash")) {
         todos = todos.filter(t => t.id !== id);
         renderTodos();
         return;
     }else{
-        let checkbox=li.querySelector("input");
-        todo.completed =!todo.completed;
-        console.log(checkbox)
-        renderTodos();
-        
-        
-    }
-    
-    
+           
+            const todo=todos.find(t=>t.id===id);
+            todo.isCompleted=!todo.isCompleted;
+            renderTodos();
+        }
 });
 
 // ================= CATEGORY CHANGE =================
 categoryList.addEventListener("click", (e) => {
-    if (!e.target.matches("li")) return;
+    const li = e.target.closest("li");
+    if (!li) return;
 
-    document.querySelectorAll(".list li").forEach(li =>
-        li.classList.remove("active")
+    document.querySelectorAll(".list li").forEach(item =>
+        item.classList.remove("active")
     );
 
-    e.target.classList.add("active");
-    currentCategory = e.target.dataset.category;
+    li.classList.add("active");
+    currentCategory = li.dataset.category;
 
-    renderTodos(); 
+    renderTodos();
 });
 
 // ================= CLEAR ALL =================
@@ -110,7 +113,7 @@ clearBtn.addEventListener("click", () => {
 // ================= UPDATE COUNT =================
 function updateCount() {
     const count = todos.filter(
-        t => t.category === currentCategory && !t.completed
+        t => t.category === currentCategory && !t.isCompleted
     ).length;
 
     document.querySelector(".pending span").innerText = count;
